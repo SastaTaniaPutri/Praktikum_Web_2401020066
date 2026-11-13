@@ -4,6 +4,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BukuController;
 
 // READ: menampilkan data mahasiswa dan program studi
 
@@ -300,3 +301,10 @@ Route::delete('/mahasiswa/{id}', function (int $id) {
         );
     }
 })->name('mahasiswa.destroy');
+
+
+// ROUTE PRAKTIKUM 9 - DAFTAR BUKU
+
+Route::get('/buku', [BukuController::class, 'index']);
+
+Route::get('/buku/{kode}', [BukuController::class, 'show']);
