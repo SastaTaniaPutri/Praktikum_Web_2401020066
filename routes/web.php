@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\Auth\LoginController;
 
 // READ: menampilkan data mahasiswa dan program studi
 
@@ -302,6 +303,29 @@ Route::delete('/mahasiswa/{id}', function (int $id) {
     }
 })->name('mahasiswa.destroy');
 
+// HALAMAN UTAMA
+Route::get('/', [LoginController::class, 'showLoginForm'])
+    ->name('home');
+
+// ROUTE LOGIN
+Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->name('login');
+
+
+// ROUTE LOGIN
+Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->name('login');
+
+Route::post('/login', [LoginController::class, 'login'])
+    ->name('login.process');
+
+// ROUTE LOGOUT
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 // ROUTE PRAKTIKUM 10 - CRUD BUKU
-Route::resource('buku', BukuController::class)->except('show');
+// Hanya pengguna yang sudah login dapat mengakses halaman buku
+Route::middleware('auth')->group(function () {
+    Route::resource('buku', BukuController::class)->except('show');
+});

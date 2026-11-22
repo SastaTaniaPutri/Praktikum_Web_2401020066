@@ -8,6 +8,13 @@
 
 <h1>Daftar Buku</h1>
 
+<form action="{{ route('logout') }}" method="POST">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
+
+<br>
+
 <p>
     <a href="{{ route('buku.create') }}">Tambah Buku</a>
 </p>
