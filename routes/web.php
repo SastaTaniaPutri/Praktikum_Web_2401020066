@@ -303,8 +303,5 @@ Route::delete('/mahasiswa/{id}', function (int $id) {
 })->name('mahasiswa.destroy');
 
 
-// ROUTE PRAKTIKUM 9 - DAFTAR BUKU
-
-Route::get('/buku', [BukuController::class, 'index']);
-
-Route::get('/buku/{kode}', [BukuController::class, 'show']);
+// ROUTE PRAKTIKUM 10 - CRUD BUKU
+Route::resource('buku', BukuController::class)->except('show');
