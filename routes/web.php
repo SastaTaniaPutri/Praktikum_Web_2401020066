@@ -324,8 +324,17 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// ROUTE PRAKTIKUM 10 - CRUD BUKU
-// Hanya pengguna yang sudah login dapat mengakses halaman buku
+// ROUTE PRAKTIKUM 12 - HAK AKSES BUKU
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+
+    // Admin dan pembaca boleh melihat daftar buku
+    Route::get('/buku', [BukuController::class, 'index'])
+        ->name('buku.index');
+
+    // Hanya admin yang boleh melakukan CRUD
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)
+            ->except(['index', 'show']);
+    });
+
 });
